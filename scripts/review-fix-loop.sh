@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+source "$SCRIPT_DIR/review-status.sh"
+
 TARGET="${1:-pr}"
 LOG_DIR="${REVIEW_LOG_DIR:-/tmp/opencode/review-fix-loop}"
 mkdir -p "$LOG_DIR"
@@ -10,17 +13,19 @@ while true; do
   iteration=$((iteration + 1))
   review_log="$LOG_DIR/review-$iteration.log"
   fix_log="$LOG_DIR/fix-$iteration.log"
+  token="REVIEW_LOOP_${iteration}_${RANDOM}_$$"
 
-  echo "== Review iteration $iteration: /review $TARGET =="
-  opencode run --auto --title "review-loop-review-$iteration" "/review $TARGET" 2>&1 | tee "$review_log"
+  echo "== Review iteration $iteration: /review $TARGET TOKEN=$token =="
+  opencode run --auto --title "review-loop-review-$iteration" "/review $TARGET TOKEN=$token" 2>&1 | tee "$review_log"
 
-  if grep -q 'REVIEW_STATUS: CLEAN' "$review_log"; then
+  status=$(review_status "$review_log" "$token")
+  if [[ "$status" == clean ]]; then
     echo "Review reported no issues after $iteration iteration(s); stopping."
     exit 0
   fi
 
-  if ! grep -q 'REVIEW_STATUS: ISSUES' "$review_log"; then
-    echo "Review command did not emit REVIEW_STATUS; refusing to guess." >&2
+  if [[ "$status" != issues ]]; then
+    echo "Review command did not emit $token: CLEAN or $token: ISSUES; refusing to guess." >&2
     exit 1
   fi
 

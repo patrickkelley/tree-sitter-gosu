@@ -8,12 +8,14 @@ If $ARGUMENTS is `pr`, identify the current pull request with `gh pr view` and r
 
 Read every changed file in full, not just the diff. Check repository conventions such as AGENTS.md. Focus on correctness, behavior changes, error handling, race conditions, security, platform assumptions, and missing regression tests. Only flag issues you can substantiate with a concrete scenario.
 
+If the arguments include `TOKEN=<value>`, use that value as the status prefix; otherwise use `REVIEW_STATUS`.
+
 Report findings in severity order with file and line references. If there are no issues, write `No issues found.` Then finish with exactly one status line:
 
-REVIEW_STATUS: CLEAN
+<TOKEN>: CLEAN
 
 if there are no findings, or:
 
-REVIEW_STATUS: ISSUES
+<TOKEN>: ISSUES
 
 if there is at least one finding. Do not edit files.
