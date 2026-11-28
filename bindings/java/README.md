@@ -9,13 +9,15 @@ It provides both `tree_sitter_gosu` (core `.gs`, `.gsp`, `.gsx`) and
 
 - JDK 23 or newer
 - GCC or Clang and Maven
+- Tree-sitter shared library (`libtree-sitter.so`, `libtree-sitter.dylib`, or
+  `tree-sitter.dll`) on the OS library search path
 - Linux, macOS, or Windows (with GCC/CC available)
 
 ## Build
 
 ```bash
 cd bindings/java
-mvn -Ptest generate-resources test
+mvn test
 ```
 
 The native build script compiles the core and templates parsers into
