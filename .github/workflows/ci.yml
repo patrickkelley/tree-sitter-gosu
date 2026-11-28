@@ -54,4 +54,6 @@ jobs:
           bash bindings/java/src/test/bash/build-native_test.sh
           bash bindings/java/src/test/bash/config_test.sh
       - name: Test Java binding
+        env:
+          LD_LIBRARY_PATH: /usr/local/lib
         run: cd bindings/java && mvn -B test

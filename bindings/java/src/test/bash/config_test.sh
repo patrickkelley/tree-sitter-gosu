@@ -59,6 +59,14 @@ check(
     "Tree-sitter shared library" in readme,
     "README should document the jtreesitter tree-sitter shared library requirement",
 )
+check(
+    "LD_LIBRARY_PATH" in readme,
+    "README should explain LD_LIBRARY_PATH for Linux library discovery",
+)
+check(
+    "--enable-native-access=ALL-UNNAMED" in readme,
+    "README should document --enable-native-access=ALL-UNNAMED for consumers",
+)
 
 check(
     "--enable-native-access=ALL-UNNAMED" in pom_text,
@@ -67,9 +75,15 @@ check(
 
 ci = ci_path.read_text(encoding="utf-8")
 check("libtree-sitter.so" in ci, "Java CI job should build the tree-sitter shared library")
+
+test_step = re.search(
+    r"(?ms)^      - name: Test Java binding\s*$(.*?)(?=^      - |\Z)", ci
+)
+check(test_step is not None, "CI should define a Test Java binding step")
+test_step_text = test_step.group(1) if test_step else ""
 check(
-    "ldconfig" in ci or "LD_LIBRARY_PATH" in ci,
-    "Java CI job should make libtree-sitter discoverable at runtime",
+    "LD_LIBRARY_PATH" in test_step_text,
+    "Maven test step should export LD_LIBRARY_PATH for libtree-sitter",
 )
 check(bool(re.search(r"(?m)^  java:\s*$", ci)), "CI should define a java job")
 check("actions/setup-java@v4" in ci, "Java CI job should use actions/setup-java@v4")

@@ -10,7 +10,8 @@ It provides both `tree_sitter_gosu` (core `.gs`, `.gsp`, `.gsx`) and
 - JDK 23 or newer
 - GCC or Clang and Maven
 - Tree-sitter shared library (`libtree-sitter.so`, `libtree-sitter.dylib`, or
-  `tree-sitter.dll`) on the OS library search path
+  `tree-sitter.dll`) on the OS library search path. On Linux, add its directory
+  to `LD_LIBRARY_PATH` when it is not in a default loader path.
 - Linux, macOS, or Windows (with GCC/CC available)
 
 ## Build
@@ -67,3 +68,10 @@ try (Parser parser = new Parser(templates);
 ```
 
 Run `Example.main()` for the basic demonstration.
+
+`jtreesitter` uses the JDK Foreign Function and Memory API, so applications must
+enable native access:
+
+```bash
+java --enable-native-access=ALL-UNNAMED ...
+```
