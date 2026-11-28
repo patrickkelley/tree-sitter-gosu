@@ -7,7 +7,18 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 final class NativeLibrary {
-    static Path find() {
+    private static Path library;
+
+    private NativeLibrary() {}
+
+    static synchronized Path find() {
+        if (library == null) {
+            library = extract();
+        }
+        return library;
+    }
+
+    private static Path extract() {
         String os = System.getProperty("os.name").toLowerCase();
         String resourceName;
         if (os.contains("mac")) {
