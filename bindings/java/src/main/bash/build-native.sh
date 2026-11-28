@@ -5,15 +5,26 @@ ROOT=$(cd "$(dirname "$0")/../../../.." && pwd)
 BUILD="$ROOT/bindings/java/target/native"
 mkdir -p "$BUILD"
 
-os=$(uname -s)
-case "$os" in
-  Darwin*) suffix=dylib; flags=(-dynamiclib) ;;
-  MINGW*|MSYS*|CYGWIN*) suffix=dll; flags=(-shared) ;;
-  *) suffix=so; flags=(-shared -fPIC) ;;
+case "$(uname -s)" in
+  Darwin*)
+    lib="$BUILD/libtreesitter_gosu.dylib"
+    cc -dynamiclib -I"$ROOT/src" -I"$ROOT/src/tree_sitter" \
+      "$ROOT/src/parser.c" "$ROOT/src/scanner.c" \
+      "$ROOT/templates/src/parser.c" -o "$lib"
+    ;;
+  MINGW*|MSYS*|CYGWIN*)
+    lib="$BUILD/treesitter_gosu.dll"
+    cc -shared -I"$ROOT/src" -I"$ROOT/src/tree_sitter" \
+      "$ROOT/src/parser.c" "$ROOT/src/scanner.c" \
+      "$ROOT/templates/src/parser.c" -o "$lib"
+    ;;
+  *)
+    lib="$BUILD/libtreesitter_gosu.so"
+    cc -shared -fPIC -I"$ROOT/src" -I"$ROOT/src/tree_sitter" \
+      "$ROOT/src/parser.c" "$ROOT/src/scanner.c" \
+      "$ROOT/templates/src/parser.c" -o "$lib"
+    ;;
 esac
 
-# Build one library containing both exported language symbols.
-cc "${flags[@]}" -I"$ROOT/src" -I"$ROOT/src/tree_sitter" \
-  "$ROOT/src/parser.c" "$ROOT/src/scanner.c" \
-  "$ROOT/templates/src/parser.c" \
-  -o "$BUILD/libtreesitter_gosu.$suffix"
+test -s "$lib"
+printf 'Built %s\n' "$lib"

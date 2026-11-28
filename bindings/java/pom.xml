@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>io.github.patrickkelley</groupId>
-  <artifactId>tree-sitter-gosu</artifactId>
+  <artifactId>tree-sitter-gosu-java</artifactId>
   <version>0.1.4</version>
   <packaging>jar</packaging>
 
@@ -25,6 +25,12 @@
   </dependencies>
 
   <build>
+    <resources>
+      <resource>
+        <directory>target/native</directory>
+        <targetPath>native</targetPath>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
@@ -33,17 +39,35 @@
         <executions>
           <execution>
             <id>build-native-library</id>
-            <phase>compile</phase>
+            <phase>generate-resources</phase>
             <goals><goal>exec</goal></goals>
             <configuration>
               <executable>bash</executable>
-              <arguments>
-                <argument>src/main/bash/build-native.sh</argument>
-              </arguments>
+              <arguments><argument>src/main/bash/build-native.sh</argument></arguments>
+              <workingDirectory>${project.basedir}</workingDirectory>
             </configuration>
           </execution>
         </executions>
       </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+      </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>test</id>
+      <dependencies>
+        <dependency>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter</artifactId>
+          <version>5.11.4</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
 </project>

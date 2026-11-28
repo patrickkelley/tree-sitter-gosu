@@ -6,7 +6,7 @@ import io.github.treesitter.jtreesitter.Node;
 import io.github.treesitter.jtreesitter.Parser;
 import io.github.treesitter.jtreesitter.Tree;
 
-/** Demonstrates loading both Gosu grammars and confirming successful parses. */
+/** Basic usage example for core and templates Gosu grammars. */
 public final class Example {
     public static void main(String[] args) {
         parseCore();
@@ -26,7 +26,7 @@ public final class Example {
              Tree tree = parser.parse(source, InputEncoding.UTF_8).orElseThrow()) {
             Node root = tree.getRootNode();
             if (root.hasError()) {
-                throw new AssertionError("Unexpected parse error: " + root);
+                throw new AssertionError("Unexpected parse error in root node");
             }
             System.out.println(root.getType());
         }
