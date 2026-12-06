@@ -4,7 +4,7 @@ set -euo pipefail
 TEST_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "$TEST_DIR/../../../../.." && pwd)
 
-REPO_ROOT="$REPO_ROOT" python3 - <<'PY'
+REPO_ROOT="$REPO_ROOT" python3 -W error - <<'PY'
 import os
 import pathlib
 import re
@@ -36,7 +36,11 @@ top_dependencies = pom.find("m:dependencies", ns)
 check(top_dependencies is not None, "pom.xml should have a top-level dependencies section")
 direct_junit = [
     dependency
-    for dependency in (top_dependencies or []).findall("m:dependency", ns)
+    for dependency in (
+        top_dependencies.findall("m:dependency", ns)
+        if top_dependencies is not None
+        else []
+    )
     if is_junit(dependency)
 ]
 check(bool(direct_junit), "junit-jupiter should be a direct dependency")
