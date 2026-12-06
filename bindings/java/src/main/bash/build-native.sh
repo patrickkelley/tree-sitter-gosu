@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../../../.." && pwd)
-BUILD="$ROOT/bindings/java/target/native"
+BUILD="${BUILD_DIR:-$ROOT/bindings/java/target/native}"
 mkdir -p "$BUILD"
 
 case "$(uname -s)" in
