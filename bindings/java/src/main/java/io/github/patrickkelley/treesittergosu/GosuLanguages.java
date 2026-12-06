@@ -4,13 +4,13 @@ import io.github.treesitter.jtreesitter.Language;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.SymbolLookup;
-import java.nio.file.Path;
 
 /** Native library loader for the Gosu and Gosu templates grammars. */
 public final class GosuLanguages {
-    private static final Arena ARENA = Arena.ofAuto();
-    private static final Language GOSU = load("tree_sitter_gosu");
-    private static final Language TEMPLATES = load("tree_sitter_gosu_templates");
+    private static final SymbolLookup LOOKUP =
+            SymbolLookup.libraryLookup(NativeLibrary.find(), Arena.global());
+    private static final Language GOSU = Language.load(LOOKUP, "tree_sitter_gosu");
+    private static final Language TEMPLATES = Language.load(LOOKUP, "tree_sitter_gosu_templates");
 
     private GosuLanguages() {}
 
@@ -24,9 +24,7 @@ public final class GosuLanguages {
         return TEMPLATES;
     }
 
-    private static Language load(String symbol) {
-        Path library = NativeLibrary.find();
-        SymbolLookup lookup = SymbolLookup.libraryLookup(library, ARENA);
-        return Language.load(lookup, symbol);
+    static SymbolLookup symbolLookup() {
+        return LOOKUP;
     }
 }

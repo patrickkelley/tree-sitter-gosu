@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BindingTest {
     @Test
@@ -26,8 +28,19 @@ class BindingTest {
     @Test
     void reusesNativeLibraryAndLanguages() {
         assertSame(NativeLibrary.find(), NativeLibrary.find());
+        assertSame(GosuLanguages.symbolLookup(), GosuLanguages.symbolLookup());
         assertSame(GosuLanguages.loadGosu(), GosuLanguages.loadGosu());
         assertSame(GosuLanguages.loadTemplates(), GosuLanguages.loadTemplates());
+    }
+
+    @Test
+    void missingNativeLibrarySuggestsProcessResources() {
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> NativeLibrary.extract("/native/missing.so"));
+        assertTrue(
+                exception.getMessage().contains("mvn process-resources"),
+                exception.getMessage());
     }
 
     @Test

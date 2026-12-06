@@ -13,26 +13,27 @@ final class NativeLibrary {
 
     static synchronized Path find() {
         if (library == null) {
-            library = extract();
+            library = extract(resourceName());
         }
         return library;
     }
 
-    private static Path extract() {
+    private static String resourceName() {
         String os = System.getProperty("os.name").toLowerCase();
-        String resourceName;
         if (os.contains("mac")) {
-            resourceName = "/native/libtreesitter_gosu.dylib";
+            return "/native/libtreesitter_gosu.dylib";
         } else if (os.contains("win")) {
-            resourceName = "/native/treesitter_gosu.dll";
+            return "/native/treesitter_gosu.dll";
         } else {
-            resourceName = "/native/libtreesitter_gosu.so";
+            return "/native/libtreesitter_gosu.so";
         }
+    }
 
+    static Path extract(String resourceName) {
         try (InputStream input = NativeLibrary.class.getResourceAsStream(resourceName)) {
             if (input == null) {
                 throw new IllegalStateException("Native Gosu library not found: " + resourceName
-                        + ". Run mvn generate-resources first.");
+                        + ". Run mvn process-resources first.");
             }
             String suffix = resourceName.substring(resourceName.lastIndexOf('.'));
             Path temp = Files.createTempFile("treesitter-gosu-", suffix);
