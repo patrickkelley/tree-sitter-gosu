@@ -21,8 +21,32 @@ class BindingTest {
     }
 
     @Test
+    void exercisesCoreExternalScanner() {
+        assertParses(GosuLanguages.loadGosu(), "var x = 100000.\nvar r = 0..5\n");
+    }
+
+    @Test
     void loadsAndParsesTemplates() {
         assertParses(GosuLanguages.loadTemplates(), "Hello ${name}\n");
+    }
+
+    @Test
+    void scopesNativeResourceNameByOsAndArch() {
+        assertEquals(
+                "/native/linux-x86_64/libtreesitter_gosu.so",
+                NativeLibrary.resourceName("Linux", "amd64"));
+        assertEquals(
+                "/native/linux-aarch64/libtreesitter_gosu.so",
+                NativeLibrary.resourceName("Linux", "aarch64"));
+        assertEquals(
+                "/native/macos-aarch64/libtreesitter_gosu.dylib",
+                NativeLibrary.resourceName("Mac OS X", "arm64"));
+        assertEquals(
+                "/native/macos-x86_64/libtreesitter_gosu.dylib",
+                NativeLibrary.resourceName("Mac OS X", "x86_64"));
+        assertEquals(
+                "/native/windows-x86_64/treesitter_gosu.dll",
+                NativeLibrary.resourceName("Windows 11", "amd64"));
     }
 
     @Test

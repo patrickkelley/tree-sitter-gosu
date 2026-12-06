@@ -8,12 +8,14 @@ It provides both `tree_sitter_gosu` (core `.gs`, `.gsp`, `.gsx`) and
 ## Requirements
 
 - JDK 23 or newer
-- GCC or Clang and Maven
+- GCC or Clang (`cc` on `PATH`, or set `CC`) and Maven
 - Tree-sitter shared library 0.27.x (`libtree-sitter.so`, `libtree-sitter.dylib`,
   or `tree-sitter.dll`, matching `jtreesitter` 0.27.0) on the OS library search
   path. On Linux, add its directory to `LD_LIBRARY_PATH` when it is not in a
   default loader path.
-- Linux, macOS, or Windows (with GCC/CC available)
+- Linux, macOS, or Windows (using MSYS2 MinGW-w64 or Git Bash with a MinGW-w64
+  compiler and `bash` on `PATH`; Cygwin toolchains and WSL `bash.exe` are not
+  supported for native Windows builds)
 
 ## Build
 
@@ -23,7 +25,9 @@ mvn test
 ```
 
 The native build script compiles the core and templates parsers into
-`target/native/` and packages the library under `native/` in the JAR.
+`target/native/<os>-<arch>/` for the build host's platform and packages the
+library under `native/<os>-<arch>/` in the JAR. Locally built JARs contain only
+the host OS/architecture binary.
 
 ## Dependency
 

@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Locale;
 
 final class NativeLibrary {
     private static Path library;
@@ -18,15 +19,29 @@ final class NativeLibrary {
         return library;
     }
 
-    private static String resourceName() {
-        String os = System.getProperty("os.name").toLowerCase();
+    static String resourceName() {
+        return resourceName(System.getProperty("os.name"), System.getProperty("os.arch"));
+    }
+
+    static String resourceName(String osName, String osArch) {
+        String os = osName.toLowerCase(Locale.ROOT);
+        String arch = normalizeArch(osArch);
         if (os.contains("mac")) {
-            return "/native/libtreesitter_gosu.dylib";
+            return "/native/macos-" + arch + "/libtreesitter_gosu.dylib";
         } else if (os.contains("win")) {
-            return "/native/treesitter_gosu.dll";
+            return "/native/windows-" + arch + "/treesitter_gosu.dll";
         } else {
-            return "/native/libtreesitter_gosu.so";
+            return "/native/linux-" + arch + "/libtreesitter_gosu.so";
         }
+    }
+
+    private static String normalizeArch(String osArch) {
+        String arch = osArch.toLowerCase(Locale.ROOT);
+        return switch (arch) {
+            case "amd64", "x86_64" -> "x86_64";
+            case "aarch64", "arm64" -> "aarch64";
+            default -> arch;
+        };
     }
 
     static Path extract(String resourceName) {
