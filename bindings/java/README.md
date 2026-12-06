@@ -9,9 +9,10 @@ It provides both `tree_sitter_gosu` (core `.gs`, `.gsp`, `.gsx`) and
 
 - JDK 23 or newer
 - GCC or Clang and Maven
-- Tree-sitter shared library (`libtree-sitter.so`, `libtree-sitter.dylib`, or
-  `tree-sitter.dll`) on the OS library search path. On Linux, add its directory
-  to `LD_LIBRARY_PATH` when it is not in a default loader path.
+- Tree-sitter shared library 0.27.x (`libtree-sitter.so`, `libtree-sitter.dylib`,
+  or `tree-sitter.dll`, matching `jtreesitter` 0.27.0) on the OS library search
+  path. On Linux, add its directory to `LD_LIBRARY_PATH` when it is not in a
+  default loader path.
 - Linux, macOS, or Windows (with GCC/CC available)
 
 ## Build

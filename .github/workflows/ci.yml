@@ -43,7 +43,7 @@ jobs:
           java-version: '23'
       - name: Install tree-sitter runtime
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/tree-sitter.tar.gz" https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.25.9.tar.gz
+          curl -fsSL -o "$RUNNER_TEMP/tree-sitter.tar.gz" https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.27.0.tar.gz
           mkdir -p "$RUNNER_TEMP/tree-sitter"
           tar -xzf "$RUNNER_TEMP/tree-sitter.tar.gz" -C "$RUNNER_TEMP/tree-sitter" --strip-components=1
           make -C "$RUNNER_TEMP/tree-sitter" libtree-sitter.so -j2

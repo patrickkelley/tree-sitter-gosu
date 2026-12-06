@@ -57,11 +57,28 @@ profile_junit = [
 ]
 check(not profile_junit, "junit-jupiter should not be profile-only")
 
+compiler_plugins = [
+    plugin
+    for plugin in pom.findall("m:build/m:plugins/m:plugin", ns)
+    if plugin.findtext("m:artifactId", namespaces=ns) == "maven-compiler-plugin"
+]
+check(bool(compiler_plugins), "pom.xml should pin maven-compiler-plugin")
+if compiler_plugins:
+    compiler_version = compiler_plugins[0].findtext("m:version", namespaces=ns) or ""
+    check(
+        bool(compiler_version.strip()),
+        "maven-compiler-plugin should specify an explicit version",
+    )
+
 readme = readme_path.read_text(encoding="utf-8")
 check("-Ptest" not in readme, "README build command should not require a test profile")
 check(
     "Tree-sitter shared library" in readme,
     "README should document the jtreesitter tree-sitter shared library requirement",
+)
+check(
+    bool(re.search(r"Tree-sitter shared library.*0\.27", readme)),
+    "README should document the tree-sitter 0.27.x shared library version requirement",
 )
 check(
     "LD_LIBRARY_PATH" in readme,
@@ -79,6 +96,10 @@ check(
 
 ci = ci_path.read_text(encoding="utf-8")
 check("libtree-sitter.so" in ci, "Java CI job should build the tree-sitter shared library")
+check(
+    bool(re.search(r"tree-sitter/archive/refs/tags/v0\.27\.", ci)),
+    "Java CI job should build tree-sitter v0.27.x to match jtreesitter 0.27.0",
+)
 
 test_step = re.search(
     r"(?ms)^      - name: Test Java binding\s*$(.*?)(?=^      - |\Z)", ci
