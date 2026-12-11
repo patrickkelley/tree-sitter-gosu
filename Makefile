@@ -4,7 +4,7 @@ endif
 
 LANGUAGE_NAME := tree-sitter-gosu
 HOMEPAGE_URL := https://github.com/patrickkelley/tree-sitter-gosu
-VERSION := 0.1.4
+VERSION := 0.1.5
 
 # repository
 SRC_DIR := src
