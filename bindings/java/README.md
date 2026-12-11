@@ -38,7 +38,7 @@ publishing, add:
 <dependency>
   <groupId>io.github.patrickkelley</groupId>
   <artifactId>tree-sitter-gosu-java</artifactId>
-  <version>0.1.4</version>
+  <version>0.1.5</version>
 </dependency>
 <dependency>
   <groupId>io.github.tree-sitter</groupId>

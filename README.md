@@ -62,7 +62,7 @@ Add to `Cargo.toml`:
 ```toml
 [dependencies]
 tree-sitter = "0.27"
-tree-sitter-gosu = "0.1.4"
+tree-sitter-gosu = "0.1.5"
 ```
 
 `LANGUAGE` parses `.gs`, `.gsp`, and `.gsx`. `LANGUAGE_TEMPLATES` parses `.gst`.
@@ -90,7 +90,7 @@ let template_tree = parser.parse(template, None).unwrap();
 
 `cargo publish --dry-run` must succeed before publishing. The owner publishes
 with `cargo login`, then `cargo publish`. The crate name is `tree-sitter-gosu`.
-0.1.0 was the first publish; 0.1.1 added the string-`$` contract; 0.1.2–0.1.4
+0.1.0 was the first publish; 0.1.1 added the string-`$` contract; 0.1.2–0.1.5
 carry the real-repo audit bug fixes.
 
 ## License
